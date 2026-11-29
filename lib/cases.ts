@@ -14,11 +14,14 @@ export interface CaseIndex {
   cases: CaseIndexEntry[];
 }
 
+// Prefix for hosting under a sub-path (e.g. GitHub Pages). Empty in local development.
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 let cachedIndex: CaseIndex | null = null;
 
 export async function fetchIndex(): Promise<CaseIndex> {
   if (cachedIndex) return cachedIndex;
-  const res = await fetch("/cases/index.json");
+  const res = await fetch(`${BASE}/cases/index.json`);
   cachedIndex = (await res.json()) as CaseIndex;
   return cachedIndex;
 }
@@ -27,7 +30,7 @@ export async function fetchCase(id: string): Promise<Case | null> {
   const idx = await fetchIndex();
   const entry = idx.cases.find((c) => c.id === id);
   if (!entry) return null;
-  const res = await fetch(`/cases/${entry.file}`);
+  const res = await fetch(`${BASE}/cases/${entry.file}`);
   if (!res.ok) return null;
   return (await res.json()) as Case;
 }
