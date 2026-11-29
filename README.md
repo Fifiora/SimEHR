@@ -1,3 +1,5 @@
+> **Hosted copy.** This is a copy of [HealthRex/SimEHR](https://github.com/HealthRex/SimEHR) (Apache 2.0; data and project page CC BY 4.0), adapted to deploy as a static site on GitHub Pages. All credit for SimEHR goes to the original SimEHR Team. Changes here: static export, base-path handling for case loading, and a Pages deploy workflow.
+
 # SimEHR: a high-fidelity EHR environment for computer-use agents
 
 SimEHR is a high-fidelity, interactive simulation of the electronic health record (EHR) interface that
